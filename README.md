@@ -1,0 +1,1 @@
+请将cover文件夹放在bot根目录的resources里

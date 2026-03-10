@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+s  <style>
+    body {
+      font-family: sans-serif;
+      background-image: url({{_res_path}}song/background.png);
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .cover {
+      margin-right: 25px;
+      flex-shrink: 0;
+    }
+    .cover img {
+      border-radius: 10px;
+      width: 220px; /* Slightly larger cover */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .info {
+      flex-grow: 1;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* Create a 3-column grid */
+      gap: 10px; /* Space between grid items */
+      margin-top: 15px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .detail-item span {
+      font-weight: bold;
+      color: #ccc;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #666;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      text-shadow: 2px 2px 5px #000;
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="cover">
+      <img src="{{cover_url}}" />
+    </div>
+    <div class="info">
+      <h1>{{title}}</h1>
+      <p><span>Artist:</span> {{artist}}</p>
+
+      <div class="details-grid">
+        <div class="detail-item"><span>BPM:</span> {{bpm}}</div>
+        <div class="detail-item"><span>曲包:</span> {{album}}</div>
+        <div class="detail-item"><span>Version:</span> {{version}}</div>
+      </div>
+
+      <table>
+        <tr>
+          <th>Difficulty</th>
+          <th>Level</th>
+          <th>Notes</th>
+          <th>Designer</th>
+        </tr>
+        {{each song_levels level}}
+        <tr>
+          <td>{{level.difficulty}}</td>
+          <td>{{level.level}}</td>
+          <td>{{level.notes}}</td>
+          <td>{{level.level_design}}</td>
+        </tr>
+        {{/each}}
+      </table>
+    </div>
+  </div>
+</body>
+</html>

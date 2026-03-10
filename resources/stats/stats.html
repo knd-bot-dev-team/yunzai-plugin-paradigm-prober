@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.3/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div id="chart" style="width: 800px; height: 600px;"></div>
+  <script>
+    var chart = echarts.init(document.getElementById('chart'));
+
+    var option = {
+      title: {
+        text: '{{username}}\'s B50 Rating Trend'
+      },
+      tooltip: {
+        trigger: 'axis'
+      },
+      xAxis: {
+        type: 'category',
+        data: [{{each dates date}}'{{date}}',{{/each}}]
+      },
+      yAxis: {
+        type: 'value'
+      },
+      series: [
+        {
+          data: [{{each ratings rating}}{{rating}},{{/each}}],
+          type: 'line'
+        }
+      ]
+    };
+
+    chart.setOption(option);
+  </script>
+</body>
+</html>
